@@ -74,20 +74,20 @@ footer{text-align:center;color:var(--muted);font-size:12px}
 <p>Die entpackte ISO hat diese SHA-256-Prüfsumme:</p>
 <code>234C97B242232A442C1014810FCB0660B0E2B624D75308469CB0BAC4FE79F657</code>
 <p>Alle Dateien liegen auf diesem Rechner unter:</p>
-<code>C:\Users\icaro\Setup\aros-one\</code>
+<code>%USERPROFILE%\Setup\aros-one\</code>
 
 <h2>Starten — 64 Bit</h2>
 <p>AROS One läuft nicht im Browser. Du brauchst QEMU.</p>
 <p>Entpacke zuerst die ZIP-Datei. Dann starte die ISO mit diesem Befehl:</p>
 <code>qemu-system-x86_64 -accel tcg -m 2048 -cdrom "AROS One 64Bit.iso" -boot d</code>
 <p>Auf diesem Rechner ist QEMU installiert unter</p>
-<code>C:\Users\icaro\Tools\QEMU\qemu-system-x86_64.exe</code>
+<code>%USERPROFILE%\Tools\QEMU\qemu-system-x86_64.exe</code>
 
 <h2>Starten — 32 Bit</h2>
 <p>Entpacke zuerst die ZIP-Datei. Dann starte die ISO mit diesem Befehl:</p>
 <code>qemu-system-i386 -accel tcg -m 1024 -cdrom "ArosOne-ISO-v2.9-x86_32Bit.iso" -boot d</code>
 <p>Auf diesem Rechner ist QEMU installiert unter</p>
-<code>C:\Users\icaro\Tools\QEMU\qemu-system-i386.exe</code>
+<code>%USERPROFILE%\Tools\QEMU\qemu-system-i386.exe</code>
 
 <div class="note">
 <p><strong>Ehrlich:</strong> Ich habe beide ZIP-Dateien geladen. Ich habe die Prüfsummen geprüft.</p>
