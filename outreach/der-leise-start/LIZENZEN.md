@@ -39,8 +39,6 @@ Der Quellcode von llm.asm und das Modell behalten ihre eigenen Lizenzen.
 
 ## Unsicherheiten (offen)
 
-- **GRUB:** Die ISO enthält GRUB-Bausteine. GRUB steht unter der GPL.
-  Im Projekt steht dazu keine Lizenzangabe. Vor einer Weitergabe der ISO klären: offen.
 - **Modelldatei:** Die `.asmbin`-Datei ist eine umgewandelte Fassung des Modells.
   Ob die Apache-2.0-Lizenz für diese Datei unverändert gilt, ist nicht geprüft.
 - **ram-fallback.patch:** Der Patch ändert llm.asm (MIT). Er hat keinen eigenen Lizenzhinweis.
