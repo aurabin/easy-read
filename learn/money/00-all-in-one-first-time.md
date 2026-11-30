@@ -31,12 +31,12 @@ That is all the vocabulary you need to start.
 We will do one simple thing:
 
 > Sell one course you already wrote, as a PDF.
-> A payment platform handles the money and the delivery.
+> A payment platform can handle the money and the delivery.
 > You share one link, in writing.
 
 Why this plan:
 - You already made the course. No new building needed.
-- The platform does the hard parts (payment, checkout, delivery).
+- The platform may handle payment, checkout and delivery. Check this on its own page.
 - It is fully written. No calls, no camera.
 - You can start small and stop any time.
 
@@ -70,10 +70,10 @@ Do one step at a time. Each step says what you do and what you should see.
 - **You should see:** one file you can open and read.
 
 ### Step 3: Pick one payment platform
-- Examples: Gumroad, Payhip, or itch.io.
+- Examples (not checked here, not a recommendation): Gumroad, Payhip, itch.io.
 - These let you upload a file and set a price. Then you get a link.
 - They take the buyer's money and deliver the file.
-- Some also handle the sales tax for you. Check, and ask an accountant.
+- Some platforms may also handle sales tax. This is not verified here. Check it, and ask an accountant.
 - **You should see:** a website where you can "start selling."
 
 ### Step 4: Make an account
@@ -114,7 +114,7 @@ Do one step at a time. Each step says what you do and what you should see.
 
 ### Step 10: Get paid
 - When someone buys, the platform delivers the file for you.
-- The platform pays you on its schedule (for example, weekly).
+- The platform pays you on its own schedule. Check that schedule on its page.
 - You do not hand over the file yourself.
 - **You should see:** a sale in your dashboard. Money arrives later.
 
@@ -149,7 +149,7 @@ I cannot move money. I cannot hold your bank or card details.
 - Never share passwords, bank logins, or card numbers. Not in chat. Not in email.
 - Use a strong, unique password for each account.
 - Do not pay money to "unlock" earnings.
-- You should not pay to get paid. A real platform only takes normal fees.
+- Do not pay money to get paid. Read the fee page of the platform before you sign up. This guide does not check the fees.
 - A stranger says: send me money first. They promise to send more. Stop. That is a scam.
 - Keep business money separate from private money.
 - Take your time. No real offer expires in five minutes.

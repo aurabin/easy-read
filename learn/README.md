@@ -35,6 +35,7 @@ Three ways to use this folder.
 | Haiku OS (Verbindung zur Retro-Scene) | 1 | [`haiku.md`](haiku.md) |
 | Der erste Mikrochip (illustriert) | 3 | [`chips/README.md`](chips/README.md) |
 | AI Coding Course (kids and adults) | 6 | [`ai/README.md`](ai/README.md) |
+| Lorraine goes Money! (learn to earn) | 3 | [`money/README.md`](money/README.md) |
 | Commodore 64 | 6 | [`retro/c64/01-what-it-is.md`](retro/c64/01-what-it-is.md) |
 | Amiga | 7 | [`retro/amiga/01-what-it-is.md`](retro/amiga/01-what-it-is.md) |
 | Assembly language (inside the C64 course) | 1 | [`retro/c64/06-assembly.md`](retro/c64/06-assembly.md) |
