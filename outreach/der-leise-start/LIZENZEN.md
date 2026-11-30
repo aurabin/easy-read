@@ -25,7 +25,7 @@ Lizenz: Apache-2.0
 
 Geprüft am 30. November 2026: Die Modellseite auf Hugging Face zeigt „License: apache-2.0“.
 Der Installer lädt die Lizenzdatei `LICENSE` aus dem Modell-Repository (Hash geprüft).
-Ob darin ein vollständiger Lizenz-Apache-2.0-Text steht, ist nicht geprüft.
+Ob darin ein vollständiger Apache-2.0-Lizenztext steht, ist nicht geprüft.
 
 Der Installer verwendet diese Modellversion:
 
