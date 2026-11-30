@@ -1,0 +1,62 @@
+diff --git a/02-baremetal-os/kernel.asm b/02-baremetal-os/kernel.asm
+index f64052b..1357963 100644
+--- a/02-baremetal-os/kernel.asm
++++ b/02-baremetal-os/kernel.asm
+@@ -54,6 +54,7 @@ extern parse_u64
+ extern parse_f32
+ extern sys_write_all
+ extern write_cstr
++extern g_heap_cur
+ extern write_u64
+ extern write_f64_2dp
+ extern write_hex64_raw
+@@ -168,12 +169,30 @@ kernel_main:
+     mov     [rel g_active_cores], rax
+ 
+     ; 5. Bind Qwen3 model zero-copy & allocate KV-cache / scratch arena
++    mov     rax, [rel g_heap_cur]
++    mov     [rel g_heap_save], rax
++    mov     rdx, [rel opt_ctx_len]      ; max_seq_override
++.model_try:
++    mov     [rel g_ctx_try], rdx
+     mov     rdi, r13                    ; mod_start
+     mov     rsi, r15                    ; mod_size
+-    mov     rdx, [rel opt_ctx_len]      ; max_seq_override
+     call    model_init
+     test    rax, rax
+-    js      .err_model
++    jns     .model_ok
++    mov     rdx, [rel g_ctx_try]
++    cmp     rdx, 256
++    jbe     .err_model
++    shr     rdx, 1
++    mov     [rel g_ctx_try], rdx
++    mov     [rel opt_ctx_len], rdx
++    mov     rax, [rel g_heap_save]
++    mov     [rel g_heap_cur], rax
++    mov     edi, 1
++    lea     rsi, [rel msg_ctx_reduced]
++    call    write_cstr
++    mov     rdx, [rel g_ctx_try]
++    jmp     .model_try
++.model_ok:
+ 
+     ; Capture boot-ready timestamp (from _start to model+SMP ready)
+     call    timer_ns
+@@ -1488,6 +1507,7 @@ msg_err_mod:    db "[FATAL] Missing .asmbin Multiboot module (pass -initrd model
+ msg_err_magic:  db "[FATAL] Invalid .asmbin magic (expected ASML)", 10, 0
+ msg_err_oom:    db "[FATAL] Not enough free physical RAM (use -m 2G)", 10, 0
+ msg_err_model:  db "[FATAL] model_init failed (arena OOM or bad header)", 10, 0
++msg_ctx_reduced: db "[mem] RAM too small for full context, reduced KV-cache and retrying", 10, 0
+ 
+ ; ============================================================================
+ ; Kernel State (.bss)
+@@ -1502,6 +1522,8 @@ g_chat_pos:       resq 1
+ 
+ opt_max_tok:      resq 1
+ opt_ctx_len:      resq 1
++g_heap_save:     resq 1
++g_ctx_try:       resq 1
+ opt_req_threads:  resq 1
+ opt_rng:          resq 1
+ opt_temp:         resd 1
