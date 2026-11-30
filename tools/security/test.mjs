@@ -7,8 +7,7 @@ import { tmpdir } from "os";
 import { join } from "path";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const cgiPort = 18124;
-const chPort = 18123;
+
 const tmp = mkdtempSync(join(tmpdir(), "er-sec-"));
 const cgiData = join(tmp, "messages.jsonl");
 
@@ -18,13 +17,25 @@ const check = (name, cond) => {
   if (!cond) ok = false;
 };
 
-function start(script, port, extraEnv = {}) {
+function start(script, extraEnv = {}) {
   const child = spawn(process.execPath, [join(root, script)], {
     cwd: root,
-    env: { ...process.env, PORT: String(port), CGI_DATA: cgiData, ...extraEnv },
+    env: { ...process.env, PORT: "0", CGI_DATA: cgiData, ...extraEnv },
     stdio: ["ignore", "pipe", "pipe"]
   });
-  return child;
+  const ready = new Promise((resolve, reject) => {
+    let output = "";
+    const timer = setTimeout(() => reject(new Error("Server start timeout: " + script)), 5000);
+    child.once("error", err => { clearTimeout(timer); reject(err); });
+    child.once("exit", code => { clearTimeout(timer); reject(new Error("Server exited: " + code)); });
+    child.stdout.on("data", chunk => {
+      output += chunk;
+      const match = output.match(/(?:localhost:|serving on )(\d+)/);
+      if (match) { clearTimeout(timer); resolve(Number(match[1])); }
+    });
+    child.stderr.resume();
+  });
+  return { child, ready };
 }
 
 async function waitFor(port) {
@@ -50,15 +61,17 @@ function raw(port, path, method = "GET", body = "") {
         res.on("data", c => text += c);
         res.on("end", () => resolve({ status: res.statusCode, text }));
       });
-      req.on("error", reject);
+      req.setTimeout(5000, () => req.destroy(new Error("Request timeout")));
+    req.on("error", reject);
       req.end(body);
     });
   });
 }
 
-const cgi = start("tools/cgi/server.mjs", cgiPort);
-const ch = start("tools/ch-server.mjs", chPort);
+const cgi = start("tools/cgi/server.mjs");
+const ch = start("tools/ch-server.mjs");
 try {
+  const [cgiPort, chPort] = await Promise.all([cgi.ready, ch.ready]);
   const cgiUp = await waitFor(cgiPort);
   const chUp = await waitFor(chPort);
   check("CGI-Server startet", cgiUp);
@@ -87,8 +100,8 @@ try {
     check("Vorschau: docs/index.html wird ausgeliefert", home.status === 200);
   }
 } finally {
-  cgi.kill();
-  ch.kill();
+  cgi.child.kill();
+  ch.child.kill();
 }
 
 const mailFile = join(tmp, "mail.json");
