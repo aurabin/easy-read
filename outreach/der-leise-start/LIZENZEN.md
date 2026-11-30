@@ -24,7 +24,7 @@ Quelle: <https://huggingface.co/Qwen/Qwen3-0.6B>
 Lizenz: Apache-2.0
 
 Geprüft am 30. November 2026: Die Modellseite auf Hugging Face zeigt „License: apache-2.0“.
-Der Installer lädt die Lizenzdatei `LICENSE` aus dem Modell-Repository (Hash geprüft).
+Der Installer lädt die Lizenzdatei `LICENSE` aus dem Modell-Repo.
 Ob darin ein vollständiger Apache-2.0-Lizenztext steht, ist nicht geprüft.
 
 Der Installer verwendet diese Modellversion:
@@ -48,8 +48,8 @@ Der Quellcode von llm.asm und das Modell behalten ihre eigenen Lizenzen.
   Die Projektseite https://www.gnu.org/software/grub/ bestätigt das.
   Vor der Weitergabe der ISO: GPL-Texte und Quelltextangabe klären.
 - **NASM:** Bauwerkzeug, nicht im Produkt. Netwide Assembler ist 2-Klausel-BSD (GitHub-Seite, https://github.com/netwide-assembler/nasm).
-- **xorriso:** Bauwerkzeug, nicht im Produkt. GNU xorriso ist GPL v3 oder später (Projektseite, https://www.gnu.org/software/xorriso/).
-- **OVMF:** UEFI-Firmware für den Test. TianoCore EDK II ist BSD-2-Clause Plus Patent (GitHub-Seite, https://github.com/tianocore/edk2).
+- **xorriso:** Bauwerkzeug, nicht im Produkt. GNU xorriso ist GPL v3 oder später.
+- **OVMF:** UEFI-Firmware für den Test. TianoCore EDK II ist BSD-2-Clause Plus Patent.
   OVMF hat eigene Lizenzhinweise. Offen: exakter Inhalt der `OVMF.fd`.
 - **QEMU:** Bauwerkzeug, nicht im Produkt. Lizenz nicht in diesem Projekt gesammelt. Offen.
 - **binutils, make:** Bauwerkzeuge. Lizenz nicht in diesem Projekt gesammelt. Offen.
