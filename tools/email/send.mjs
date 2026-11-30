@@ -43,6 +43,7 @@ if (!token) {
   } catch (e) { /* kein Login vorhanden */ }
 }
 const from = process.env.GMAIL_FROM || "me";
+if (/[\r\n]/.test(to + " " + subject + " " + from)) fail("Zeilenumbruch in Empfänger, Betreff oder Absender ist nicht erlaubt.");
 const wantsSend = flags.has("--send");
 if (wantsSend && placeholder) fail("Platzhalter-Adresse. Bitte echte Adresse eintragen.");
 

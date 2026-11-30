@@ -4,3 +4,7 @@ virtual_field_generator/
 # OAuth — tokens and state are local only, never commit
 tools/google/runtime/
 tools/github/runtime/
+
+# Gästebuch-Nachrichten sind persönlich — lokal, nie einchecken
+tools/cgi/messages.jsonl
+tools/cgi/test-messages.jsonl

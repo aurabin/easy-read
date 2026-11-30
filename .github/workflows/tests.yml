@@ -1,0 +1,31 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Lesbarkeit
+        run: node .opencode/skills/easy-read/scripts/test-readability.mjs
+      - name: Links
+        run: node tools/link-check.cjs
+      - name: Statische Prüfung
+        run: node tools/static-check.cjs
+      - name: WASM
+        run: node tools/wasm-test.cjs
+      - name: CGI
+        run: node tools/cgi/test.mjs
+      - name: GitHub-Login
+        run: node tools/github/test.mjs
+      - name: Google-Login
+        run: node tools/google/test.mjs
+      - name: Sicherheit
+        run: node tools/security/test.mjs

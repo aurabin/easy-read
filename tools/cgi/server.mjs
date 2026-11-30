@@ -21,8 +21,17 @@ const types = {
   ".wasm": "application/wasm", ".ico": "image/x-icon"
 };
 
+const maxBody = 64 * 1024;
+
 function staticFile(urlPath, res) {
-  let rel = normalize(decodeURIComponent(urlPath)).replace(/^([/\\])+/, "");
+  let decoded;
+  try { decoded = decodeURIComponent(urlPath); }
+  catch (e) {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Ungültige Adresse.");
+    return;
+  }
+  let rel = normalize(decoded).replace(/^([/\\])+/, "");
   if (!rel || rel.endsWith("/")) rel += "index.html";
   if (rel.split(/[/\\]/).some(p => p === "..")) {
     res.writeHead(403); res.end("Nein."); return;
@@ -54,8 +63,17 @@ createServer((req, res) => {
     return;
   }
   const chunks = [];
-  req.on("data", c => chunks.push(c));
+  let size = 0;
+  req.on("data", c => {
+    size += c.length;
+    if (size <= maxBody) chunks.push(c);
+  });
   req.on("end", () => {
+    if (size > maxBody) {
+      res.writeHead(413, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Nachricht ist zu groß.");
+      return;
+    }
     const body = Buffer.concat(chunks);
     const child = spawn(process.execPath, [handler], {
       cwd: root,
@@ -90,4 +108,4 @@ createServer((req, res) => {
     });
     child.stdin.end(body);
   });
-}).listen(port, () => console.log(`CGI-Server auf http://localhost:${port}`));
+}).listen(port, "127.0.0.1", () => console.log(`CGI-Server auf http://localhost:${port}`));
