@@ -1,9 +1,13 @@
 // Audit: which project files are usable on KolibriOS?
 import { readdirSync, writeFileSync } from "fs";
-import { join, relative, extname } from "path";
-const root = "C:/Users/icaro/OneDrive/Dokumente/Standardprojekt";
+import { join, relative, extname, dirname } from "path";
+import { fileURLToPath } from "url";
+import { execSync } from "child_process";
+const root = process.env.ER_ROOT || join(dirname(fileURLToPath(import.meta.url)), "..");
+const oeffentlich = process.argv.includes("--oeffentlich");
+const PRIVAT = [/^virtual_field_generator\//, /^field-generator\/nasm\/build\//, /^HANDOFF.*\.md$/, /^PRAEMISSEN\.md$/, /\.log$/, /audit-lokal/];
 const files = [];
-(function walk(d) {
+if (!oeffentlich) (function walk(d) {
   for (const e of readdirSync(d, { withFileTypes: true })) {
     if (e.name === ".git") continue;
     const p = join(d, e.name);
@@ -11,6 +15,10 @@ const files = [];
     else files.push(relative(root, p).replace(/\\/g, "/"));
   }
 })(root);
+if (oeffentlich) {
+  const liste = execSync("git ls-files --cached --others --exclude-standard", { cwd: root, encoding: "utf8" });
+  for (const p of liste.split("\n").map(s => s.trim()).filter(Boolean)) if (!PRIVAT.some(r => r.test(p))) files.push(p);
+}
 
 function classify(p) {
   const ext = extname(p).toLowerCase();
@@ -39,6 +47,7 @@ for (const r of rows) counts[r.c[0]]++;
 let out = "# KolibriOS-Audit: alle Dateien\n\n";
 out += "Automatisch geprüft. Eine Datei ist 'JA', wenn KolibriOS sie anzeigen\n";
 out += "oder ausführen kann. Stand: alle Dateien im Projekt.\n\n";
+if (oeffentlich) out += "Öffentliche Fassung: private Dateien, Build-Ausgaben und lokale Logs sind ausgelassen.\n\n";
 out += "| Ergebnis | Anzahl |\n| --- | --- |\n";
 for (const k of Object.keys(counts)) out += `| ${k} | ${counts[k]} |\n`;
 out += "\n## Dateien, die funktionieren\n\n";
@@ -51,5 +60,5 @@ out += `\n...und ${rows.filter(r => r.c[0] === "NEIN").length - 25} weitere.\n`;
 out += "\n## Ehrlich\n\nDie Einstufung ist eine Faustregel. Ein echter Test auf KolibriOS\n";
 out += "steht noch aus. Nicht mit echten Nutzern getestet.\n";
 
-writeFileSync(join(root, "learn/retro/kolibrios/audit.md"), out);
+writeFileSync(join(root, "learn/retro/kolibrios", oeffentlich ? "audit.md" : "audit-lokal.md"), out);
 console.log("audit written:", files.length, "files |", JSON.stringify(counts));
