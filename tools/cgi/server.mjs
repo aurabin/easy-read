@@ -55,7 +55,7 @@ function staticFile(urlPath, res) {
   }
 }
 
-createServer((req, res) => {
+const server = createServer((req, res) => {
   const url = req.url || "/";
   const path = url.split("?")[0].replace(/\/+$/, "") || "/";
   if (path !== "/suno" && path !== "/cgi" && path !== "/") {
@@ -64,16 +64,28 @@ createServer((req, res) => {
   }
   const chunks = [];
   let size = 0;
+  let rejected = false;
+  function rejectBody() {
+    if (rejected) return;
+    rejected = true;
+    chunks.length = 0;
+    req.pause();
+    res.writeHead(413, { "Content-Type": "text/plain; charset=utf-8", Connection: "close" });
+    res.end("Nachricht ist zu groß.");
+  }
+  if (Number(req.headers["content-length"]) > maxBody) {
+    rejectBody();
+    return;
+  }
+  req.on("error", () => { rejected = true; chunks.length = 0; });
   req.on("data", c => {
+    if (rejected) return;
     size += c.length;
-    if (size <= maxBody) chunks.push(c);
+    if (size > maxBody) rejectBody();
+    else chunks.push(c);
   });
   req.on("end", () => {
-    if (size > maxBody) {
-      res.writeHead(413, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Nachricht ist zu groß.");
-      return;
-    }
+    if (rejected) return;
     const body = Buffer.concat(chunks);
     const child = spawn(process.execPath, [handler], {
       cwd: root,
@@ -108,4 +120,6 @@ createServer((req, res) => {
     });
     child.stdin.end(body);
   });
-}).listen(port, "127.0.0.1", () => console.log(`CGI-Server auf http://localhost:${port}`));
+});
+server.requestTimeout = 30000;
+server.listen(port, "127.0.0.1", () => console.log(`CGI-Server auf http://localhost:${server.address().port}`));
