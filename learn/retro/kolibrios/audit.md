@@ -7,7 +7,7 @@ oder ausführen kann. Stand: alle Dateien im Projekt.
 
 | Ergebnis | Anzahl |
 | --- | --- |
-| JA | 205 |
+| JA | 206 |
 | TEILWEISE | 30 |
 | NEIN | 125 |
 | UNKLAR | 26 |
@@ -195,6 +195,7 @@ oder ausführen kann. Stand: alle Dateien im Projekt.
 - `outreach/china-sales.md` — einfacher Text
 - `outreach/der-leise-start/LIES-MICH.md` — einfacher Text
 - `outreach/der-leise-start/LIZENZEN.md` — einfacher Text
+- `outreach/der-leise-start/PATCH-STATUS.md` — einfacher Text
 - `outreach/der-leise-start/PC-ZIEL.md` — einfacher Text
 - `outreach/der-leise-start/USB-ANLEITUNG.md` — einfacher Text
 - `outreach/email-de.md` — einfacher Text
