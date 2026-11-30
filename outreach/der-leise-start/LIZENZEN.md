@@ -24,7 +24,8 @@ Quelle: <https://huggingface.co/Qwen/Qwen3-0.6B>
 Lizenz: Apache-2.0
 
 Geprüft am 30. November 2026: Die Modellseite auf Hugging Face zeigt „License: apache-2.0“.
-Die Lizenzdatei aus dem Installer (Hash geprüft) wurde nicht separat geöffnet.
+Der Installer lädt die Lizenzdatei `LICENSE` aus dem Modell-Repository (Hash geprüft).
+Ob darin ein vollständiger Lizenz-Apache-2.0-Text steht, ist nicht geprüft.
 
 Der Installer verwendet diese Modellversion:
 
