@@ -27,7 +27,7 @@ A new session can read this file and start here.
 ## OpenCode and Go status
 
 - GitHub repo: `aurabin/easy-read`. Public. Default branch `master`.
-- Git is portable at `C:\Users\icaro\AppData\Local\Temp\opencode\PortableGit\cmd\git.exe`. It is on the User PATH.
+- Git is portable at `%TEMP%\opencode\PortableGit\cmd\git.exe`. It is on the User PATH.
 - Go subscription: active. Workspace `QBit`. Renews 16 December 2026.
 - The client connection problem is fixed. The CLI said "Connected to OpenCode Console".
   `auth list` shows "OpenCode Console  QBit  stored".
@@ -44,7 +44,7 @@ Goal: really set up and run real AROS on this Windows computer.
 What I found:
 
 - The files `docs/media/AROS-One-RAM.img` and `.qcow2` are a SIMULATION. They are not real AROS. Do not treat them as real.
-- Real AROS One 1.3 (64 Bit, ABIv11) is now described in `outreach/apps/aros-one.html`. It comes from the official AROS One page. The ZIP is kept outside the repo in `C:\Users\icaro\Setup\aros-one\`.
+- Real AROS One 1.3 (64 Bit, ABIv11) is now described in `outreach/apps/aros-one.html`. It comes from the official AROS One page. The ZIP is kept outside the repo in `%USERPROFILE%\Setup\aros-one\`.
 - ZIP SHA-256: `E8E0E98ED9D5B3949974199249952BB0985294BA8779C753AE8BDEF068961351`. ISO SHA-256: `E0ADDB07B910ADD52BD580AA370EBE1B861AE37FBA4F8F8DF12D2DCD1DC80473`. ISO name: `AROS One 64Bit.iso`. Valid ISO 9660 with El Torito. QEMU started with it; desktop not checked.
 - `aros.org` has a TLS certificate error on this computer. SourceForge works.
 - A real, fresh AROS nightly build exists, dated 18 November 2026.
@@ -54,7 +54,7 @@ Exact download:
 - URL: `https://downloads.sourceforge.net/project/aros/nightly2/20261118/Binaries/AROS-20261118-pc-x86_64-boot-iso.zip`
 - Size: 198,497,484 bytes (about 198.5 MB).
 - Expected MD5: `93fd26067e9051b116972bfa49ad29f8`.
-- Save folder: `C:\Users\icaro\AppData\Local\Temp\opencode\aros-setup`.
+- Save folder: `%TEMP%\opencode\aros-setup`.
 
 QEMU:
 
@@ -65,7 +65,7 @@ QEMU:
 
 Launcher script I wrote:
 
-- `C:\Users\icaro\AppData\Local\Temp\opencode\aros-setup\start-aros.ps1`
+- `%TEMP%\opencode\aros-setup\start-aros.ps1`
 - It finds `.iso` in that folder, finds `qemu-system-x86_64.exe`, then runs:
   `qemu-system-x86_64.exe -m 1024 -cdrom <iso> -boot d -net none`
 - It uses `Start-Process`. This matters. A plain shell call gets killed when the shell times out. `Start-Process` lets QEMU keep running on its own.
@@ -103,7 +103,7 @@ The user chose "Both, if obtainable".
   `https://sourceforge.net/projects/archiveos/files/t/tiny-aros/AROS-Live-CD.zip`
   ArchiveOS page: `https://archiveos.org/tiny-aros/`
   ArchiveOS MD5 for the ZIP: `5e898dbdcb5f134b1aec7bcb6a819691`.
-  Local folder: `C:\Users\icaro\Setup\tinyaros\`.
+  Local folder: `%USERPROFILE%\Setup\tinyaros\`.
 - The 64-bit package is NOT obtainable. The archived official page listed
   two Google Drive files: `1W7xdP8WmO8l3kMz-BzddqIsb90vmRlqe` (Core Base)
   and `1klGPsEfhjmHOxTdz5HuTuKV_Nzt6J_4i` (Core). Both return 404.
@@ -120,7 +120,7 @@ The user chose "Both, if obtainable".
 - The real 32-bit release is AROS One v2.9, ABIv0. It is not v1.3.
 - Official label: `ArosOne-v2.9-ISO-DVD-32Bit`.
 - Google Drive ID: `1tqDJHBljqkiBQToifoclAywV_oKvUD8y`.
-- Local folder: `C:\Users\icaro\Setup\aros-one\`.
+- Local folder: `%USERPROFILE%\Setup\aros-one\`.
 - ZIP `AROS-One-v2.9-ISO-DVD-32Bit.zip`
   size `1995761955`, MD5 `9465cb253652e0d2853d69efe7a18703`,
   SHA-256 `819F5EC5919C68514A3E9C2D1A01E96C95C1B4CC3BD0F505F4C8CF714885B00D`.
@@ -154,7 +154,7 @@ The user chose "Both, if obtainable".
 - ISO: `/root/arosbuilds/build-pc-x86_64/distfiles/aros-pc-x86_64.iso`
   size `723238912`, MD5 `f8820450eb76f3bc59a99a0aa2181aa0`,
   SHA-256 `846e83448187506f171b851949f29270cf37aed084501c067161b9e2c917d9a0`.
-- Local copy: `C:\Users\icaro\Setup\aros-source\aros-pc-x86_64.iso`.
+- Local copy: `%USERPROFILE%\Setup\aros-source\aros-pc-x86_64.iso`.
 - `isoinfo` reports `AROS-X86_64-PC`, volume `AROS Live CD`, El Torito x86.
 - QEMU showed the Wanderer desktop with RAM Disk, AROS Live CD and
   Install AROS icons. I checked the desktop. Not tested with real users.

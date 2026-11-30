@@ -74,14 +74,14 @@ footer{text-align:center;color:var(--muted);font-size:12px}
 <p>Die entpackte ISO hat diese SHA-256-Prüfsumme:</p>
 <code>e1c7eba915d32869376eef37a9b724985f7a65ffa987ecd12c24dd034e25d9c8</code>
 <p>Die Dateien liegen auf diesem Rechner unter:</p>
-<code>C:\Users\icaro\Setup\tinyaros\</code>
+<code>%USERPROFILE%\Setup\tinyaros\</code>
 
 <h2>Starten</h2>
 <p>Tiny AROS läuft nicht im Browser. Du brauchst QEMU.</p>
 <p>Entpacke zuerst die ZIP-Datei. Dann starte die ISO mit diesem Befehl:</p>
 <code>qemu-system-i386 -accel tcg -m 512 -cdrom "AROS Live CD.iso" -boot d</code>
 <p>Auf diesem Rechner ist QEMU installiert unter</p>
-<code>C:\Users\icaro\Tools\QEMU\qemu-system-i386.exe</code>.
+<code>%USERPROFILE%\Tools\QEMU\qemu-system-i386.exe</code>.
 
 <div class="note">
 <p><strong>Ehrlich:</strong> Ich habe die ZIP-Datei geprüft. Die Prüfsumme stimmt.</p>

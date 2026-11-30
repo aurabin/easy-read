@@ -97,12 +97,12 @@ I cannot copy my knowledge into another model directly. A written handoff is the
 ## 9. This session — Git and OpenCode Go
 
 - GitHub repo confirmed: `aurabin/easy-read`, public, default branch `master`. Remote in `.git/config`.
-- Git installed as portable Git at `C:\Users\icaro\AppData\Local\Temp\opencode\PortableGit\cmd\git.exe`, version 2.56.1.windows.1. Added to User PATH. New sessions find it. It lives in a temp folder and Windows may clear it.
+- Git installed as portable Git at `%TEMP%\opencode\PortableGit\cmd\git.exe`, version 2.56.1.windows.1. Added to User PATH. New sessions find it. It lives in a temp folder and Windows may clear it.
 - `git ls-remote origin HEAD` worked and returned a real commit hash. The link to GitHub is live.
 - Go subscription found in Console. Workspace `QBit`. Active. Renews 16 December 2026. Usage at that time: 5-hour 0%, weekly 64%, monthly 32%.
 - A Go API key already existed, named "QBit`s Go API Key", made 16 November. No new key needed.
 - Problem found: the client had "No authenticated integrations". It saw only free models. That was the connection problem.
-- Fix used: bundled CLI at `C:\Users\icaro\AppData\Local\Programs\ai.opencode.desktop\resources\opencode-cli.exe`, version v2.3.2. Command: `opencode auth login opencode --method device`. The Console page showed code `LFBP-NWZG`. The reader approved "Bestätigen" in the browser. CLI said "Connected to OpenCode Console".
+- Fix used: bundled CLI at `%USERPROFILE%\AppData\Local\Programs\ai.opencode.desktop\resources\opencode-cli.exe`, version v2.3.2. Command: `opencode auth login opencode --method device`. The Console page showed code `LFBP-NWZG`. The reader approved "Bestätigen" in the browser. CLI said "Connected to OpenCode Console".
 - Verified: `auth list` shows "OpenCode Console  QBit  stored". The client sees 25 `opencode-go/` models.
 - I set `"model": "opencode-go/claude-haiku-5-5"` in `opencode.jsonc`. I picked it because the reader used it most and it is one of the cheaper Go models. The current chat still used free `opencode/big-pickle`. A new session uses the Go model.
 - I set a monthly budget of 10 US dollars in Console → Controls. Scope: entire workspace, all 1 member. The audit shows "Created budget". Console shows 3 of 3 required steps done. The optional budget step is done too.
@@ -119,19 +119,19 @@ I cannot copy my knowledge into another model directly. A written handoff is the
 Goal: really set up and run real AROS on this Windows computer.
 
 - The project files `docs/media/AROS-One-RAM.img` and `.qcow2`, and the page `outreach/apps/aros-one-ram.html`, are a SIMULATION. The page says "Nachbildung, kein echtes AROS-Abbild". Do not treat them as real AROS.
-- Real AROS One 1.3 (64 Bit, ABIv11) is now described in `outreach/apps/aros-one.html`. It comes from the official AROS One page. The ZIP is kept outside the repo in `C:\Users\icaro\Setup\aros-one\`.
+- Real AROS One 1.3 (64 Bit, ABIv11) is now described in `outreach/apps/aros-one.html`. It comes from the official AROS One page. The ZIP is kept outside the repo in `%USERPROFILE%\Setup\aros-one\`.
 - ZIP SHA-256: `E8E0E98ED9D5B3949974199249952BB0985294BA8779C753AE8BDEF068961351`. ISO SHA-256: `E0ADDB07B910ADD52BD580AA370EBE1B861AE37FBA4F8F8DF12D2DCD1DC80473`. ISO name: `AROS One 64Bit.iso`. Valid ISO 9660 with El Torito. QEMU started with it; desktop not checked.
 - Lessons read: `learn/coding-course/18-aros.md`, `25-aros-bauen.md`, `26-aros-helfen.md`. All three state they are not tested with real users. The build lesson describes `git clone`, `cd AROS`, `./configure`, `make`, and an output `aros-pc-i386.iso`. It also mentions nightly builds.
 - `aros.org` and `developers.aros.org` fail here with TLS certificate errors. Do not bypass certificate checks. SourceForge works.
 - Real nightly build found on SourceForge, dated 18 November 2026. Folder path: `nightly2/20261118/Binaries/`.
 - Exact download: `https://downloads.sourceforge.net/project/aros/nightly2/20261118/Binaries/AROS-20261118-pc-x86_64-boot-iso.zip`
 - Size: 198,497,484 bytes (about 198.5 MB). Expected MD5: `93fd26067e9051b116972bfa49ad29f8`.
-- Saved and unpacked in `C:\Users\icaro\AppData\Local\Temp\opencode\aros-setup\`. The ZIP held a folder `AROS-20261118-pc-x86_64-boot-iso\` with `ACKNOWLEDGEMENTS`, `LICENSE`, and `aros-pc-x86_64.iso`.
+- Saved and unpacked in `%TEMP%\opencode\aros-setup\`. The ZIP held a folder `AROS-20261118-pc-x86_64-boot-iso\` with `ACKNOWLEDGEMENTS`, `LICENSE`, and `aros-pc-x86_64.iso`.
 - The MD5 matched. The ISO is 727.6 MB. Licence inside is AROS Public License (APL) 1.1, based on the MPL.
 - QEMU installed with:
   `winget install --id SoftwareFreedomConservancy.QEMU --exact --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity`
   The `--source winget` part is needed. Without it, the Microsoft Store source gives certificate error `0x8a15005e`. QEMU version 11.1.0, from `qemu.weilnetz.de`, at `C:\Program Files\QEMU\qemu-system-x86_64.exe`.
-- Launcher script: `C:\Users\icaro\AppData\Local\Temp\opencode\aros-setup\start-aros.ps1`. It finds the ISO recursively, finds QEMU, and uses `Start-Process`. That detail matters: a plain shell call gets killed when the shell times out. `Start-Process` keeps QEMU running on its own.
+- Launcher script: `%TEMP%\opencode\aros-setup\start-aros.ps1`. It finds the ISO recursively, finds QEMU, and uses `Start-Process`. That detail matters: a plain shell call gets killed when the shell times out. `Start-Process` keeps QEMU running on its own.
 - First launch attempt was killed by a 120-second shell timeout (exit 143, SIGTERM). I relaunched detached with `Start-Process`. QEMU ran with PID 22308. I fixed the script and the handoff notes to use `Start-Process`.
 - There was no boot test with real users. Report what the screen shows, and stay honest.
 
@@ -148,10 +148,10 @@ The tree was already dirty at the start of this session. I did not commit or cha
 - The server restarted. QEMU stopped, but all files survived.
 - I installed Node LTS with winget. Version 26.13.1. Node is now on PATH. npm needs an execution-policy change, but node works.
 - All 29 readability tests pass. `node tools/self-engineer.mjs` reports SELF-ENGINEERING OK with all 13 checks PASS.
-- I made a durable setup folder at `C:\Users\icaro\Setup`. It holds a copy of the ISO, the md5, `start-aros.ps1`, and `reconstruct-setup.ps1`.
+- I made a durable setup folder at `%USERPROFILE%\Setup`. It holds a copy of the ISO, the md5, `start-aros.ps1`, and `reconstruct-setup.ps1`.
 - `reconstruct-setup.ps1` rebuilds everything. It checks Git, Node and QEMU. It downloads and verifies AROS if the ISO is missing. It starts AROS. It runs the project checks. It is safe to run again.
 - I ran the script end to end. All steps passed. QEMU runs detached with PID 8908.
-- Use this command to rebuild: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\icaro\Setup\reconstruct-setup.ps1`.
+- Use this command to rebuild: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File %USERPROFILE%\Setup\reconstruct-setup.ps1`.
 
 ## 14. BOINC, Science United, WSL cleanup, and TEMP in RAM (19 Nov 2026)
 
@@ -174,12 +174,12 @@ The tree was already dirty at the start of this session. I did not commit or cha
 - No RAM disk existed. Windows has no built-in RAM disk.
 - I used ImDisk Virtual Disk Driver by Olof Lagerkvist. Official site: `https://www.ltr-data.se/opencode.html/`. Installer: `https://static.ltr-data.se/files/imdiskinst.exe`. SHA256 `11D3423F3971B4D7A2BBDA538E47998BE901199546B36455315F22D3FC8B8A04`. Valid signature. GPL/MIT-style free licence.
 - Author warns ImDisk is old and may have issues on new Windows. It worked here.
-- Files live in `C:\Users\icaro\Setup\ramdisk`: `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `ramdisk.log`, installer and zip.
+- Files live in `%USERPROFILE%\Setup\ramdisk`: `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `ramdisk.log`, installer and zip.
 - Setup runs elevated. It installs the driver, makes a 4 GB NTFS RAM disk at `R:`, creates `R:\Temp`, and points BOTH machine and user TEMP/TMP to `R:\Temp`.
 - Startup task `ER RAM Temp Disk` runs `ramdisk-create.ps1` at boot as SYSTEM. So `R:` returns after reboot.
 - Safety net: if `R:` fails, `ramdisk-create.ps1` puts machine TEMP back to `C:\WINDOWS\TEMP`.
 - `temp-original.txt` holds the original values for rollback. Run `ramdisk-rollback.ps1` elevated to undo.
-- I added this as section 7 in `C:\Users\icaro\Setup\reconstruct-setup.ps1`.
+- I added this as section 7 in `%USERPROFILE%\Setup\reconstruct-setup.ps1`.
 - Verified: machine and user TEMP both `R:\Temp`. R: is 4 GB. Write test passed. BOINC still runs.
 - I added `R:\Build` as a compilation workspace. `ramdisk-create.ps1` creates it at boot as well. It has a README. Write test passed. Source and build output there are fast but vanish at shutdown. Copy finished files to disk.
 
@@ -193,12 +193,12 @@ The tree was already dirty at the start of this session. I did not commit or cha
 
 ## 16. RAM disk rebuilt (20 Nov 2026)
 
-- After a reset, `R:`, the ImDisk service, the boot task and the whole `C:\Users\icaro\Setup` folder were gone. TEMP/TMP were back at their old values.
+- After a reset, `R:`, the ImDisk service, the boot task and the whole `%USERPROFILE%\Setup` folder were gone. TEMP/TMP were back at their old values.
 - The user asked for a safe rebuild. Choice: full setup with a persistent link for `%TEMP%\opencode`.
-- New folder: `C:\Users\icaro\Setup\ramdisk`. It holds `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `ramdisk.log`, `README.md` and the verified installer files.
+- New folder: `%USERPROFILE%\Setup\ramdisk`. It holds `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `ramdisk.log`, `README.md` and the verified installer files.
 - Official ImDisk downloads were checked by SHA256 and Authenticode signature. Hashes are pinned in `ramdisk-setup.ps1`.
 - The disk is **virtual-memory backed** (`imdisk -a -t vm -s 4G`). It does not lock 4 GB of physical RAM. It is still volatile: all files vanish at shutdown.
-- `R:\Temp` is machine and user TEMP/TMP. `R:\Build` is a scratch build folder with a README. `R:\Temp\opencode` is a junction to `C:\Users\icaro\AppData\Local\Temp\opencode`, so session tools survive a reset.
+- `R:\Temp` is machine and user TEMP/TMP. `R:\Build` is a scratch build folder with a README. `R:\Temp\opencode` is a junction to `%TEMP%\opencode`, so session tools survive a reset.
 - If creation fails, `ramdisk-create.ps1` writes the old TEMP/TMP values back. `ramdisk-rollback.ps1` can undo the change; it only removes `R:` when `-RemoveDrive` is passed.
 - Verified now: `R:` is 4 GB and writable, ImDisk service runs, machine/user TEMP/TMP are `R:\Temp`, junction exists, boot task `ER RAM Temp Disk` is Ready with trigger `At startup` as SYSTEM.
 - Not verified: no reboot was done. The boot task has never actually run. Node.js was missing at this point.
@@ -209,7 +209,7 @@ The tree was already dirty at the start of this session. I did not commit or cha
 - Installed Node.js **v26.13.1 LTS (Lithium)**, x64, from `https://nodejs.org/dist/v26.13.1/node-v26.13.1-x64.msi`.
 - SHA256 from the official `SHASUMS256.txt`: `0398ced8446e119478c724d1aa37c5afd6aa1a76fceab12787eb9714c5ed8b45`. Local file matched.
 - Authenticode signature valid. Signer: OpenJS Foundation.
-- Installer in `C:\Users\icaro\Setup\nodejs\installer`. Silent install, exit code 0.
+- Installer in `%USERPROFILE%\Setup\nodejs\installer`. Silent install, exit code 0.
 - Verified: `node -v` = v26.13.1, `npm -v` = 11.20.0, `where node` finds `C:\Program Files\nodejs\node.exe`.
 - `tools/self-engineer.mjs` now starts, but stops at check 4 with `spawnSync git ENOENT`. `git.exe` is not installed.
 - These checks pass without Git: checker tests (29), local links (229, 0 broken), WASM kernel, CGI, Google login, GitHub login, Amiga formats, Paula engine.
@@ -219,8 +219,8 @@ The tree was already dirty at the start of this session. I did not commit or cha
 
 - User said "Install". Installed Git for Windows **2.56.1** and WABT **1.0.42**.
 - Git: official release asset `Git-2.56.1-64-bit.exe`. SHA256 `c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559`. Authenticode valid, signer Johannes Schindelin. Silent install, exit 0.
-- WABT: official release `wabt-1.0.42-windows-x64.tar.gz`. SHA256 `62f1eb2b51aa57cf0f0b8ba333bf2c72a049930aa9c5de01dcad271c4fe48c88`, matched the release `.sha256` file. Extracted to `C:\Users\icaro\Setup\wabt`.
-- Machine environment variable `WAT2WASM` now points to `C:\Users\icaro\Setup\wabt\wabt-1.0.42\bin\wat2wasm.exe`, so `field-generator/build-wasm.mjs` works without edits.
+- WABT: official release `wabt-1.0.42-windows-x64.tar.gz`. SHA256 `62f1eb2b51aa57cf0f0b8ba333bf2c72a049930aa9c5de01dcad271c4fe48c88`, matched the release `.sha256` file. Extracted to `%USERPROFILE%\Setup\wabt`.
+- Machine environment variable `WAT2WASM` now points to `%USERPROFILE%\Setup\wabt\wabt-1.0.42\bin\wat2wasm.exe`, so `field-generator/build-wasm.mjs` works without edits.
 - Verified: `git --version` = 2.56.1.windows.1, `wat2wasm --version` = 1.0.42.
 - `node tools/self-engineer.mjs` now passes all 13 checks: `SELF-ENGINEERING OK`.
 - Offline rebuild test in `R:\Build\field.wasm` produced the same SHA256 as the committed `field-generator/field.wasm` (`60b964ab26abee3dde96378e18255b064a5ce859bc846a689338f01c90510c80`). No project file was changed.
@@ -229,22 +229,22 @@ The tree was already dirty at the start of this session. I did not commit or cha
 ## 19. Offline AI and the other PC (20 Nov 2026, in progress)
 
 - User asked for "AI Offline Capability". Chose a local model for OpenCode. OpenCode V2 auto-discovers a local Ollama at `127.0.0.1:11434`; no config edit is needed.
-- User then asked for private network capability. Chose **LAN now, internet later**. Plan: `OLLAMA_HOST=0.0.0.0:11434` plus a Windows Firewall rule `ER Ollama LAN` allowing TCP 11434 only from `192.168.0.0/24` to local IP `192.168.0.137`. Script is at `C:\Users\icaro\Setup\ollama\ollama-lan.ps1`. Not run yet.
+- User then asked for private network capability. Chose **LAN now, internet later**. Plan: `OLLAMA_HOST=0.0.0.0:11434` plus a Windows Firewall rule `ER Ollama LAN` allowing TCP 11434 only from `192.168.0.0/24` to local IP `192.168.0.137`. Script is at `%USERPROFILE%\Setup\ollama\ollama-lan.ps1`. Not run yet.
 - Ollama was not installed. Official `OllamaSetup.exe` is 1,857,663,944 bytes (about 1.86 GB). Two `Invoke-WebRequest` attempts timed out and left unsigned partial files. Switched to `curl.exe -L -C - --retry 10`, resumable. Verified by Authenticode before install.
 - Hardware for model choice: 47.9 GB RAM, 38.9 GB free, Xeon E5-2683 v3 (14 cores / 28 threads), NVIDIA Quadro K4000 with 3 GB VRAM. The Quadro is compute capability 3.0, below Ollama's 5.0 GPU minimum. Inference will be **CPU only**. Choose a small coding model.
 - The other PC is `192.168.0.40`, name `QBITXEONWOZI489`, NetBIOS workgroup `WORKGROUP`, reachable by ping. SMB ports 139 and 445 are open but `net view` and UNC access return **Access denied**. No saved credentials. Both PCs have a local account named `icaro`, but they are different identities.
-- Analysis of the other PC (read-only script `C:\Users\icaro\Setup\opencode-analyze-other-pc.ps1`): no `opencode` in PATH, no OpenCode install folder, no running OpenCode process, Node.js missing. Only `C:\Users\icaro\.config\opencode\service.json` (64 bytes) exists. It can reach this PC on port 445; port 11434 is closed as expected. So there is **no OpenCode client installed on the other PC**.
+- Analysis of the other PC (read-only script `%USERPROFILE%\Setup\opencode-analyze-other-pc.ps1`): no `opencode` in PATH, no OpenCode install folder, no running OpenCode process, Node.js missing. Only `%USERPROFILE%\.config\opencode\service.json` (64 bytes) exists. It can reach this PC on port 445; port 11434 is closed as expected. So there is **no OpenCode client installed on the other PC**.
 - User said they would restart both PCs. They did not: this PC last booted `20:10:36`, before the RAM disk was made at `20:49:05`. Only the OpenCode server restarted. The `ER RAM Temp Disk` boot task is still untested.
 - `R:` still holds the original 20:49 ready marker. Nothing was lost.
 
 ## 20. Tools, OneDrive and RAM disk restored (22 Nov 2026)
 
-- After another reset, `node`, `git`, the RAM disk and `C:\Users\icaro\Setup` were gone again.
+- After another reset, `node`, `git`, the RAM disk and `%USERPROFILE%\Setup` were gone again.
 - OneDrive placeholders in the project folder could not be read. Error: "Der Clouddateianbieter wird nicht ausgeführt". A OneDrive restart followed by `OneDrive.exe /reset` made the files readable again. No project file was changed by that.
 - Installed portable Node.js **v24.22.3** at `%TEMP%\opencode\node-v24.22.3-win-x64`. The global PATH was not changed.
 - Installed Git for Windows **2.56.1** with winget.
 - `node tools/self-engineer.mjs` now passes all 13 checks: `SELF-ENGINEERING OK`.
-- Rebuilt `C:\Users\icaro\Setup\ramdisk` with `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `README.md`, log and the verified installer.
+- Rebuilt `%USERPROFILE%\Setup\ramdisk` with `ramdisk-setup.ps1`, `ramdisk-create.ps1`, `ramdisk-rollback.ps1`, `temp-original.txt`, `README.md`, log and the verified installer.
 - The ImDisk installer SHA256 matched `11D3423F3971B4D7A2BBDA538E47998BE901199546B36455315F22D3FC8B8A04`. The Authenticode signature was valid. Silent install exited 0.
 - `R:` is 4 GB NTFS and virtual-memory backed. Machine and user TEMP/TMP are `R:\Temp`. `R:\Build` and the `R:\Temp\opencode` junction exist. Write test passed.
 - Boot task `\ER RAM Temp Disk` is Ready, enabled and set to run as SYSTEM at startup. Last result 267011 means it has never run.
@@ -292,7 +292,7 @@ newer x86_64 1.3 package if it can be recovered.
   `https://sourceforge.net/projects/archiveos/files/t/tiny-aros/AROS-Live-CD.zip`
 - ArchiveOS lists the ZIP as "Tiny AROS LiveCD i386 297MB.iso.zip".
 - ArchiveOS gives MD5 `5e898dbdcb5f134b1aec7bcb6a819691` for the ZIP.
-- Local folder: `C:\Users\icaro\Setup\tinyaros\`.
+- Local folder: `%USERPROFILE%\Setup\tinyaros\`.
 
 ### Honest wording
 
@@ -324,7 +324,7 @@ newer x86_64 1.3 package if it can be recovered.
 - Google Drive ID: `1tqDJHBljqkiBQToifoclAywV_oKvUD8y`.
 - Direct download used:
   `https://drive.usercontent.google.com/download?id=1tqDJHBljqkiBQToifoclAywV_oKvUD8y&export=download&confirm=t`
-- Local folder: `C:\Users\icaro\Setup\aros-one\`.
+- Local folder: `%USERPROFILE%\Setup\aros-one\`.
 - ZIP `AROS-One-v2.9-ISO-DVD-32Bit.zip`
   size `1995761955`, MD5 `9465cb253652e0d2853d69efe7a18703`,
   SHA-256 `819F5EC5919C68514A3E9C2D1A01E96C95C1B4CC3BD0F505F4C8CF714885B00D`.
@@ -390,7 +390,7 @@ newer x86_64 1.3 package if it can be recovered.
   MD5 `f8820450eb76f3bc59a99a0aa2181aa0`,
   SHA-256 `846e83448187506f171b851949f29270cf37aed084501c067161b9e2c917d9a0`.
   It is in `/root/arosbuilds/build-pc-x86_64/distfiles/` and copied to
-  `C:\Users\icaro\Setup\aros-source\`.
+  `%USERPROFILE%\Setup\aros-source\`.
 - `isoinfo`: ISO 9660, system id `AROS-X86_64-PC`, volume id `AROS Live CD`,
   El Torito arch 0 (x86), bootable.
 - QEMU command:

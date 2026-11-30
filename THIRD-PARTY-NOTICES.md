@@ -90,6 +90,6 @@ Der Stand war `5d55abdc`.
 Die Quelle liegt auf GitHub im Repository `aros-development-team/AROS`.
 Die Lizenz der AROS-Basis ist die AROS Public License, kurz APL.
 Das gebaute Abbild liegt auf diesem Rechner unter
-`C:\Users\icaro\Setup\aros-source\`.
+`%USERPROFILE%\Setup\aros-source\`.
 Es ist kein Download einer fertigen Ausgabe.
 Die Seite `outreach/apps/aros-source.html` nennt die Prüfsummen und den Quelltext.

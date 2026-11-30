@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 const here = dirname(fileURLToPath(import.meta.url));
-const shot = process.argv[2] || "C:/Users/icaro/AppData/Local/Temp/opencode-browser-K2shv9/0/screenshot.jpeg";
+const shot = process.argv[2] || join(process.env.TEMP || process.env.TMPDIR || here, "screenshot.jpeg");
 const src = join(here, "field-generator.html");
 const out = join(here, "field-demo.jpg");
 const START = "%%FIELDGEN_START%%";

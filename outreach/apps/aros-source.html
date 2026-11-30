@@ -76,14 +76,14 @@ footer{text-align:center;color:var(--muted);font-size:12px}
 <p>Die ISO hat diese SHA-256-Prüfsumme:</p>
 <code>846e83448187506f171b851949f29270cf37aed084501c067161b9e2c917d9a0</code>
 <p>Die Datei liegt auf diesem Rechner unter:</p>
-<code>C:\Users\icaro\Setup\aros-source\</code>
+<code>%USERPROFILE%\Setup\aros-source\</code>
 
 <h2>Starten</h2>
 <p>Die ISO läuft nicht im Browser. Du brauchst QEMU.</p>
 <p>Starte die ISO mit diesem Befehl:</p>
 <code>qemu-system-x86_64 -accel tcg -m 2048 -cdrom "aros-pc-x86_64.iso" -boot d</code>
 <p>Auf diesem Rechner ist QEMU installiert unter</p>
-<code>C:\Users\icaro\Tools\QEMU\qemu-system-x86_64.exe</code>
+<code>%USERPROFILE%\Tools\QEMU\qemu-system-x86_64.exe</code>
 
 <div class="note">
 <p><strong>Ehrlich:</strong> Der Bau aus dem Quelltext hat funktioniert.</p>
