@@ -45,6 +45,14 @@ Der Quellcode von llm.asm und das Modell behalten ihre eigenen Lizenzen.
   Ob die Apache-2.0-Lizenz für diese Datei unverändert gilt, ist nicht geprüft.
 - **ram-fallback.patch:** Der Patch ändert llm.asm (MIT). Er hat keinen eigenen Lizenzhinweis.
   Sein Status steht in `PATCH-STATUS.md`.
-- **Werkzeuge:** Die Lizenzen von nasm, binutils, xorriso, QEMU und OVMF sind nicht gesammelt. Offen.
+- **GRUB:** Die ISO enthält GRUB 2.06-Bausteine. GNU GRUB steht unter der GNU GPL v3 oder später.
+  Die Projektseite https://www.gnu.org/software/grub/ bestätigt das.
+  Vor der Weitergabe der ISO: GPL-Texte und Quelltextangabe klären.
+- **NASM:** Bauwerkzeug, nicht im Produkt. Netwide Assembler ist 2-Klausel-BSD (GitHub-Seite, https://github.com/netwide-assembler/nasm).
+- **xorriso:** Bauwerkzeug, nicht im Produkt. GNU xorriso ist GPL v3 oder später (Projektseite, https://www.gnu.org/software/xorriso/).
+- **OVMF:** UEFI-Firmware für den Test. TianoCore EDK II ist BSD-2-Clause Plus Patent (GitHub-Seite, https://github.com/tianocore/edk2).
+  OVMF hat eigene Lizenzhinweise. Offen: exakter Inhalt der `OVMF.fd`.
+- **QEMU:** Bauwerkzeug, nicht im Produkt. Lizenz nicht in diesem Projekt gesammelt. Offen.
+- **binutils, make:** Bauwerkzeuge. Lizenz nicht in diesem Projekt gesammelt. Offen.
 
 Das ist keine Rechtsberatung.
