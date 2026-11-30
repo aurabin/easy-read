@@ -4,3 +4,12 @@ virtual_field_generator/
 # OAuth — tokens and state are local only, never commit
 tools/google/runtime/
 tools/github/runtime/
+
+# Build output and local logs — generated, never commit
+field-generator/nasm/build/
+__pycache__/
+# Root-level QEMU debug logs (exact names contain a personal path, so matched by pattern)
+/*qemu-debug.log
+
+# Local-only copies of the KolibriOS audit (contain private file names)
+learn/retro/kolibrios/audit-lokal*.md
