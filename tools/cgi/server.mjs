@@ -102,7 +102,16 @@ const server = createServer((req, res) => {
     let out = "", err = "";
     child.stdout.on("data", c => out += c);
     child.stderr.on("data", c => err += c);
+    child.stdin.on("error", () => {});
+    child.on("error", e => {
+      console.error("[CGI]", e.message);
+      if (!res.headersSent) {
+        res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("CGI konnte nicht starten.");
+      }
+    });
     child.on("close", () => {
+      if (res.headersSent) return;
       if (err) console.error("[CGI]", err.trim());
       const cut = out.indexOf("\r\n\r\n");
       if (cut < 0) {

@@ -62,7 +62,7 @@ function raw(port, path, method = "GET", body = "") {
         res.on("end", () => resolve({ status: res.statusCode, text }));
       });
       req.setTimeout(5000, () => req.destroy(new Error("Request timeout")));
-    req.on("error", reject);
+      req.on("error", reject);
       req.end(body);
     });
   });
