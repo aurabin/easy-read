@@ -35,8 +35,9 @@ Er kopiert die Lizenz nach dem Bau in den Ausgabeordner.
 
 ## Der leise Start
 
-Die Skripte stehen unter der MIT-Lizenz.
-Der Quellcode von llm.asm und das Modell behalten ihre eigenen Lizenzen.
+Die eigenen Skripte von Der leise Start stehen unter der MIT-Lizenz.
+**Nicht als Ganzes ausschließlich MIT.**
+Fremder Code, Modell und die erzeugte ISO behalten ihre eigenen Lizenzen.
 
 ## Unsicherheiten (offen)
 
