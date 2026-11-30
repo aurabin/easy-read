@@ -53,7 +53,7 @@ Alle Lektionen bleiben frei zugänglich.</p>
 <p><small>Token bleibt lokal. Nicht mit echten Nutzern getestet.</small></p></div>`);
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://localhost:" + port);
   const path = url.pathname;
   try {
@@ -101,5 +101,6 @@ createServer(async (req, res) => {
     res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Fehler: " + e.message);
   }
-}).listen(port, "127.0.0.1", () =>
-  console.log(`GitHub-Login auf http://localhost:${port}`));
+});
+server.listen(port, "127.0.0.1", () =>
+  console.log(`GitHub-Login auf http://localhost:${server.address().port}`));

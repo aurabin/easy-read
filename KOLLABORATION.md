@@ -45,6 +45,18 @@ Die Verbindung wurde noch nicht mit echten Nutzern geprüft.
    Sie lesen den Pull Request.
    Sie entscheiden, ob er gilt.
 
+## Bestätigte Zusammenarbeit
+
+- ChatGPT hat den Commit f299f28 auf GitHub geprüft und bestätigt.
+- Die Arbeit läuft auf dem Branch audit/2026-11-30-sicherheit.
+- master bleibt unverändert, bis Sie entscheiden.
+- Die Tests laufen mit Node 24 (wie in der CI) und mit Node 26.
+- Die Tests laufen bei jedem Push auf dem Branch. Auf GitHub sind die Läufe grün.
+- Auf master gibt es die Testdatei noch nicht. Deshalb erscheinen Testläufe dort nicht.
+- Ein Pull Request von audit/2026-11-30-sicherheit nach master zeigt die Ergebnisse direkt.
+- Die Login-Adressen für GitHub (Port 8126) und Google (Port 8125) bleiben fest.
+  Ein dynamischer Port gilt nur für Tests und den lokalen Start.
+
 ## Regeln
 
 - Niemals direkt auf master schreiben.
@@ -71,6 +83,7 @@ Die Verbindung wurde noch nicht mit echten Nutzern geprüft.
 
 - Ob ChatGPT in Ihrem Tarif eine Verbindung mit GitHub hat: nicht geprüft.
 - Ob OpenCode Go Kosten verursacht: nicht geprüft.
+- Ob ein Pull Request eröffnet werden soll: Entscheidung bei Ihnen.
 - Die Datei service.json im Benutzerordner hat einen Schlüssel.
   Sie darf nicht in Git landen.
 - Im Repository liegen Dateien ohne Git.

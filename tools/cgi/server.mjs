@@ -11,7 +11,7 @@ import { fileURLToPath } from "url";
 import { readFileSync, existsSync } from "fs";
 import { join, extname, normalize } from "path";
 
-const handler = fileURLToPath(new URL("./handler.mjs", import.meta.url));
+const handler = process.env.CGI_HANDLER || fileURLToPath(new URL("./handler.mjs", import.meta.url));
 const port = Number(process.env.PORT || 8124);
 const root = process.cwd();
 const types = {
