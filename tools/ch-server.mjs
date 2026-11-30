@@ -8,7 +8,7 @@ const port = Number(process.env.PORT || 8123);
 const types = {".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",
   ".css":"text/css",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",
   ".json":"application/json",".md":"text/plain",".wasm":"application/wasm"};
-http.createServer(async (req,res)=>{
+const server = http.createServer(async (req,res)=>{
   try{
     let p = decodeURIComponent(new URL(req.url,"http://x").pathname);
     if(p==="/") p="/index.html";
@@ -18,4 +18,5 @@ http.createServer(async (req,res)=>{
     res.writeHead(200,{"Content-Type":types[extname(fp)]||"application/octet-stream"});
     res.end(data);
   }catch(e){res.writeHead(404);res.end("not found");}
-}).listen(port,"127.0.0.1",()=>console.log("serving on "+port));
+});
+server.listen(port,"127.0.0.1",()=>console.log("serving on "+server.address().port));
